@@ -63,50 +63,143 @@
                     <p lang="MyInterests"></p>
                 </div>
             </section>
-            <section class="h-100 w-100 p-4" id="projects-section">
-                <div id="projects-carousel" class="carousel carousel-dark slide w-100 h-100 border border-primary- border-3 rounded-3" data-bs-ride="carousel">
+            <section class="h-100 w-100" id="projects-section">
+                <div id="projects-carousel" class="carousel carousel-dark slide w-100 h-100" data-bs-interval="false">
                     <div class="carousel-inner h-100 w-100">
-                        <div class="carousel-item active w-100 h-100 p-3" data-bs-interval="5000">
-                            <h1>Desafio Latam</h1>
-                            <p lang="DesafioLatamCorfo"></p>
+                        <div class="carousel-item active w-100 h-100 shadow-lg bg-body p-3 rounded">
+                            <div class="w-100 h-100 d-flex flex-column">
+                                <h1>Desafio Latam - Corfo</h1>
+                                <p>
+                                    Curso realizado en Desafio Latam financiado por Corfo, donde se enseña desarrollo backend en javascript. Desarrollamos
+                                    aplicaciones desde lo mas basico, como aplicaciones de consola, hasta la contrucción de una API rest completa, con
+                                    middlewares, JSON Web Tokens, conexion a base de datos no relacional (MongoDB) y relacional (PostgreSQL) utilizando
+                                    herramientas ORM, capaz de seguridad, autenticación y autorización de usuarios, y comunicacion en tiempo real con uso de un
+                                    sistema de mensajeria, implementacion de pruebas unitarias y despliegue continuo con Jenkins.
+                                </p>
+
+                                <h3>Tecnologias vistas en el curso</h3>
+                                <ul>
+                                    <li>NodeJS</li>
+                                    <li>Express</li>
+                                    <li>MongoDB</li>
+                                    <li>PostgreSQL</li>
+                                    <li>Sequelize</li>
+                                    <li>Socket.io</li>
+                                    <li>JSON Web Tokens</li>
+                                    <li>Jenkins</li>
+                                </ul>
+                                <div class="d-grid gap-2 mt-auto">
+                                    <a href="https://github.com/iDonosof/Desafio-Latam-Corfo" class="btn btn-primary" target="_blank">Ver en Github</a>
+                                </div>
+                            </div>
                             <img class="tech-stack-image" src="img/technologies/node_js.png" loading="lazy" alt="Small image of node js logo" />
+                            <img class="tech-stack-image" src="img/technologies/sql.png" loading="lazy" alt="Small image of node js logo" />
+                            <img class="tech-stack-image" src="img/technologies/postgresql.png" loading="lazy" alt="Small image of node js logo" />
                             <img class="tech-stack-image" src="img/technologies/express.png" loading="lazy" alt="Small image of Express logo" />
                             <img class="tech-stack-image" src="img/technologies/jenkins.png" loading="lazy" alt="Small image of jenkins logo" />
                         </div>
-                        <div class="carousel-item w-100 h-100 p-3" data-bs-interval="5000">
-                            <h1>Veranum</h1>
-                            <p>TODO</p>
+                        <div class="carousel-item w-100 h-100 shadow-lg bg-body p-3 rounded">
+                            <div class="w-100 h-100 d-flex flex-column">
+                                <h1>Veranum</h1>
+                                <p>
+                                    El proyecto consiste en un sistema hotelero para la gestion de habitaciones, productos y servicios. Este cuenta con un
+                                    servidor backend, una aplicacion web frontend y por ultimo una aplicacion de escritorio
+                                </p>
+
+                                <h3>Tecnologias y/o herramientas utilizadas</h3>
+                                <ul>
+                                    <li>Angular</li>
+                                    <li>Rxjs</li>
+                                    <li>TypeScript</li>
+                                    <li>C#</li>
+                                    <li>MySQL</li>
+                                    <li>Express</li>
+                                    <li>BodyParser</li>
+                                    <li>Docker</li>
+                                </ul>
+                                <div class="d-grid gap-2 mt-auto">
+                                    <a class="btn btn-primary" href="https://github.com/iDonosof/Veranum" target="_blank">Ver en Github</a>
+                                    <a class="btn btn-primary" onclick="alert('Not Implemented')">Vista previa</a>
+                                </div>
+                            </div>
                             <img class="tech-stack-image" src="img/technologies/csharp.png" loading="lazy" alt="Small image of c sharp logo" />
+                            <img class="tech-stack-image" src="img/technologies/mysql.png" loading="lazy" alt="Small image of c sharp logo" />
+                            <img class="tech-stack-image" src="img/technologies/express.png" loading="lazy" alt="Small image of c sharp logo" />
+                            <img class="tech-stack-image" src="img/technologies/docker.png" loading="lazy" alt="Small image of c sharp logo" />
                             <img class="tech-stack-image" src="img/technologies/sql.png" loading="lazy" alt="Small image of sql logo" />
                             <img class="tech-stack-image" src="img/technologies/node_js.png" loading="lazy" alt="Small image of node js logo" />
                             <img class="tech-stack-image" src="img/technologies/angular.png" loading="lazy" alt="Small image of angular logo" />
                         </div>
-                        <div class="carousel-item w-100 h-100 p-3" data-bs-interval="5000">
-                            <h1>Mapi</h1>
-                            <p>TODO</p>
+                        <div class="carousel-item w-100 h-100 shadow-lg bg-body p-3 rounded">
+                            <div class="w-100 h-100 d-flex flex-column">
+                                <h1>Mapi</h1>
+                                <p>
+                                    Proyecto iniciado como un projecto estudiantil para apoyar los eventos realizados por la municipalidad de Maipú. Busca ser
+                                    una plataforma donde los usuarios puedan encontrar eventos de su interes, y a su vez los organizadores puedan publicar sus
+                                    eventos de manera facil y rapida. Cuenta con mapa interactivo, sistema de autenticacion y autorizacion de usuarios, perfiles
+                                    de usuario, sistema de busqueda y filtrado de eventos, y un sistema de administracion de eventos y un sistema de
+                                    notificaciones nativa de celular para mantener a los usuarios informados de los eventos mas cercanos a su ubicación.
+                                </p>
+                                <h3>Tecnologias y/o herramientas utilizadas</h3>
+                                <ul>
+                                    <li>Python</li>
+                                    <li>Django</li>
+                                    <li>PostgreSQL</li>
+                                    <li>Google Maps API</li>
+                                </ul>
+                                <div class="d-grid gap-2 mt-auto">
+                                    <a class="btn btn-primary" href="https://github.com/iDonosof/Mapi" target="_blank">Ver en Github</a>
+                                    <a class="btn btn-primary" onclick="alert('Not Implemented')">Vista previa</a>
+                                </div>
+                            </div>
                             <img class="tech-stack-image" src="img/technologies/python.png" loading="lazy" alt="Small image of python logo" />
                             <img class="tech-stack-image" src="img/technologies/django.png" loading="lazy" alt="Small image of django logo" />
                             <img class="tech-stack-image" src="img/technologies/postgresql.png" loading="lazy" alt="Small image of mysql database logo" />
                         </div>
-                        <div class="carousel-item w-100 h-100 p-3" data-bs-interval="5000">
-                            <h1>Portafolio Duoc</h1>
-                            <p>TODO</p>
-                            <img class="tech-stack-image" src="img/technologies/mysql.png" loading="lazy" alt="Small image of mysql database logo" />
+                        <div class="carousel-item w-100 h-100 shadow-lg bg-body p-3 rounded">
+                            <div class="w-100 h-100 d-flex flex-column">
+                                <h1>Portafolio Duoc</h1>
+                                <p>
+                                    Projecto final de carrea de ingenieria en informatica. Consiste en un sistema de gestion de un restaurante. Permite
+                                    registrar el pedido de los clientes, gestionar las mesas, administrar el inventario y generar reportes de ventas. Cuenta con
+                                    un backend desarrollado en Spring Boot, una aplicacion de escritorio en C#, aplicacion en Android y una base de datos
+                                    Oracle.
+                                </p>
+                                <h3>Tecnologias y/o herramientas utilizadas</h3>
+                                <ul>
+                                    <li>C#</li>
+                                    <li>Android Studio</li>
+                                    <li>Spring boot</li>
+                                    <li>Spring Security</li>
+                                    <li>Base de datos Oracle</li>
+                                </ul>
+                                <div class="d-grid gap-2 mt-auto">
+                                    <a class="btn btn-primary" href="https://github.com/iDonosof/portafolio-duoc" target="_blank">Ver en Github</a>
+                                    <a class="btn btn-primary" onclick="alert('Not Implemented')">Vista previa</a>
+                                </div>
+                            </div>
+                            <img class="tech-stack-image" src="img/technologies/csharp.png" loading="lazy" alt="Small image of mysql database logo" />
                             <img class="tech-stack-image" src="img/technologies/spring.png" loading="lazy" alt="Small image of spring framework logo" />
-                            <img class="tech-stack-image" src="img/technologies/csharp.png" loading="lazy" alt="Small image of c sharp logo" />
+                            <img class="tech-stack-image" src="img/technologies/spring_boot.png" loading="lazy" alt="Small image of c sharp logo" />
+                            <img class="tech-stack-image" src="img/technologies/oracle.png" loading="lazy" alt="Small image of c sharp logo" />
                         </div>
                     </div>
-                    <button class="carousel-control-prev" type="button" data-bs-target="#projects-carousel" style="width: 3%" data-bs-slide="prev">
+                    <button class="carousel-control-prev" type="button" data-bs-target="#projects-carousel" data-bs-slide="prev">
                         <span class="carousel-control-prev-icon" aria-hidden="true"></span>
                         <span class="visually-hidden">Previous</span>
                     </button>
-                    <button class="carousel-control-next" type="button" data-bs-target="#projects-carousel" style="width: 3%" data-bs-slide="next">
+                    <button class="carousel-control-next" type="button" data-bs-target="#projects-carousel" data-bs-slide="next">
                         <span class="carousel-control-next-icon" aria-hidden="true"></span>
                         <span class="visually-hidden">Next</span>
                     </button>
                 </div>
             </section>
-            <section class="w-100 bg-primary-subtle" id="contact-me"></section>
+            <section class="h-100 w-100" id="certifications-section">
+                <h1>Certificationes</h1>
+            </section>
+            <section class="w-100 h-100" id="contact-me">
+                <h1>Contactame</h1>
+            </section>
         </main>
 
         <script src="js/language.js"></script>

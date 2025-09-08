@@ -7,7 +7,7 @@ body {
 }
 
 main {
-    scroll-snap-type: x mandatory;
+    scroll-snap-type: y mandatory;
 }
 
 img {
@@ -40,6 +40,20 @@ img {
     width: 100px;
     opacity: 0.2;
     position: absolute;
+    z-index: 0;
+}
+
+#projects-carousel .carousel-inner {
+    padding: 3rem;
+}
+
+.carousel-item *:not(img) {
+    position: relative;
+    z-index: 1;
+}
+
+.carousel-control-prev, .carousel-control-next {
+    opacity: 0;
 }
 
 @media (max-width: 992px) { 
@@ -52,5 +66,17 @@ img {
     .character-overlay {
         width: auto !important;
         right: 0;
+    }
+
+    .tech-stack-image {
+        width: 50px;    
+    }
+
+    #projects-carousel .carousel-inner {
+        padding: 1rem;
+    }
+
+    .carousel-item {
+        overflow-y: auto;
     }
 }

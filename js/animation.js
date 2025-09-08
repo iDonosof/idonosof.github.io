@@ -44,8 +44,9 @@ const bounceElements = [];
 const bounceSpeed = 1;
 
 function bounce(element) {
-    const screenHeight = element.parentElement.parentElement.clientHeight;
-    const screenWidth = element.parentElement.parentElement.clientWidth;
+    const parentElement = element.parentElement.parentElement.querySelector(".active");
+    const screenHeight = parentElement.clientHeight;
+    const screenWidth = parentElement.clientWidth;
     element.dirX = Math.random() < 0.5 ? -1 : 1;
     element.dirY = Math.random() < 0.5 ? -1 : 1;
     element.style.left = parseInt(element.style.left, 10) || Math.random() * (screenWidth - element.clientWidth) + "px";
@@ -59,8 +60,9 @@ function bounce(element) {
 
 function bounceAnimation() {
     bounceElements.forEach((element) => {
-        const screenHeight = element.parentElement.parentElement.clientHeight;
-        const screenWidth = element.parentElement.parentElement.clientWidth;
+        const parentElement = element.parentElement.parentElement.querySelector(".active");
+        const screenHeight = parentElement.clientHeight;
+        const screenWidth = parentElement.clientWidth;
         let x = parseInt(element.style.left, 10);
         let y = parseInt(element.style.top, 10);
 
