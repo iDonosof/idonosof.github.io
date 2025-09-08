@@ -6,8 +6,8 @@ body {
     height: 100%;
 }
 
-body {
-    overflow: hidden;
+main {
+    scroll-snap-type: x mandatory;
 }
 
 img {
@@ -37,7 +37,9 @@ img {
 }
 
 .tech-stack-image {
-    width: 47%;
+    width: 100px;
+    opacity: 0.2;
+    position: absolute;
 }
 
 @media (max-width: 992px) { 

@@ -51,6 +51,8 @@ document.addEventListener("DOMContentLoaded", () => {
         },
         false
     );
+
+    document.querySelectorAll(".tech-stack-image").forEach((e) => bounce(e));
 });
 
 function LoadNextImage(imageInfo) {
@@ -72,7 +74,7 @@ function HideSpinner() {
 
 function StartBackgroundAnimation() {
     setInterval(() => {
-        ChangeAnimation();
+        if (!document.hidden) ChangeAnimation();
     }, CHANGE_ANIMATION_INTERVAL);
 }
 
