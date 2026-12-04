@@ -17,6 +17,29 @@ img {
 
 .background {
     object-fit: cover;
+    display: block;
+}
+
+#background-carousel .carousel-item {
+    transition: transform 0.8s ease-in-out;
+    will-change: transform;
+    overflow: hidden;
+}
+
+.main-character {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    max-height: 100%;
+    max-width: 100%;
+}
+
+.main-character img {
+    max-height: 100%;
+    max-width: 100%;
+    width: auto;
+    height: auto;
+    object-fit: contain;
 }
 
 .info-overlay {
@@ -26,6 +49,7 @@ img {
 
 .tech-stack-image {
     width: 100px;
+    height: auto;
     opacity: 0.2;
     position: absolute;
     z-index: 0;

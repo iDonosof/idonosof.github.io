@@ -1,7 +1,7 @@
 function fade(element, from, to, duration) {
     return new Promise((resolve) => {
         if (to > from) {
-            element.style.display = "block";
+            element.style.display = "";
         }
         const start = performance.now();
 
