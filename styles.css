@@ -24,18 +24,6 @@ img {
     color: black;
 }
 
-.contact {
-    display: flex;
-    align-items: center;
-    justify-content: start;
-    gap: 2rem;
-    overflow: hidden;
-}
-
-.contact img {
-    width: 100px;
-}
-
 .tech-stack-image {
     width: 100px;
     opacity: 0.2;
@@ -52,11 +40,12 @@ img {
     z-index: 1;
 }
 
-.carousel-control-prev, .carousel-control-next {
+.carousel-control-prev,
+.carousel-control-next {
     opacity: 0;
 }
 
-@media (max-width: 992px) { 
+@media (max-width: 992px) {
     .info-overlay {
         background-color: rgba(255, 255, 255, 0.9);
         width: auto !important;
@@ -69,7 +58,7 @@ img {
     }
 
     .tech-stack-image {
-        width: 50px;    
+        width: 50px;
     }
 
     #projects-carousel .carousel-inner {

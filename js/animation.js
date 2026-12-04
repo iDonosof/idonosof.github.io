@@ -1,81 +1,91 @@
-function fadeIn(element, duration) {
+function fade(element, from, to, duration) {
     return new Promise((resolve) => {
-        element.style.display = "block"; // Ensure the element is visible
-        let opacity = 0;
-        const interval = 16; // Approximate time for each frame (60fps)
-        const increment = interval / duration;
-
-        function increase() {
-            opacity += increment;
-            if (opacity <= 1) {
-                element.style.opacity = opacity;
-                requestAnimationFrame(increase);
-            } else {
-                element.style.opacity = 1; // Ensure it's fully visible
-                resolve(); // Resolve the promise
-            }
+        if (to > from) {
+            element.style.display = "block";
         }
-        increase();
+        const start = performance.now();
+
+        function step(now) {
+            const progress = Math.min((now - start) / duration, 1);
+            element.style.opacity = from + (to - from) * progress;
+
+            if (progress < 1) {
+                requestAnimationFrame(step);
+                return;
+            }
+            if (to === 0) {
+                element.style.display = "none";
+            }
+            resolve();
+        }
+
+        requestAnimationFrame(step);
     });
+}
+
+function fadeIn(element, duration) {
+    return fade(element, 0, 1, duration);
 }
 
 function fadeOut(element, duration) {
-    return new Promise((resolve) => {
-        let opacity = 1;
-        const interval = 16; // Approximate time for each frame (60fps)
-        const decrement = interval / duration;
-
-        function decrease() {
-            opacity -= decrement;
-            if (opacity >= 0) {
-                element.style.opacity = opacity;
-                requestAnimationFrame(decrease);
-            } else {
-                element.style.opacity = 0; // Ensure it's fully hidden
-                element.style.display = "none"; // Hide the element after fade out
-                resolve(); // Resolve the promise
-            }
-        }
-        decrease();
-    });
+    return fade(element, 1, 0, duration);
 }
 
-const bounceElements = [];
-const bounceSpeed = 1;
+const bounceItems = [];
+const BOUNCE_SPEED = 1;
+
+function getBounceContainer(element) {
+    return element.closest(".carousel-inner")?.querySelector(".carousel-item.active") || element.parentElement;
+}
 
 function bounce(element) {
-    const parentElement = element.parentElement.parentElement.querySelector(".active");
-    const screenHeight = parentElement.clientHeight;
-    const screenWidth = parentElement.clientWidth;
-    element.dirX = Math.random() < 0.5 ? -1 : 1;
-    element.dirY = Math.random() < 0.5 ? -1 : 1;
-    element.style.left = parseInt(element.style.left, 10) || Math.random() * (screenWidth - element.clientWidth) + "px";
-    element.style.top = parseInt(element.style.top, 10) || Math.random() * (screenHeight - element.clientHeight) + "px";
-    bounceElements.push(element);
+    if (bounceItems.some((item) => item.element === element)) {
+        return;
+    }
 
-    if (bounceElements.length === 1) {
-        window.requestAnimationFrame(bounceAnimation);
+    const container = getBounceContainer(element);
+    const maxX = Math.max(0, (container?.clientWidth || 0) - element.clientWidth);
+    const maxY = Math.max(0, (container?.clientHeight || 0) - element.clientHeight);
+
+    const item = {
+        element,
+        x: Math.random() * maxX,
+        y: Math.random() * maxY,
+        dirX: Math.random() < 0.5 ? -1 : 1,
+        dirY: Math.random() < 0.5 ? -1 : 1,
+    };
+
+    element.style.left = `${item.x}px`;
+    element.style.top = `${item.y}px`;
+    bounceItems.push(item);
+
+    if (bounceItems.length === 1) {
+        requestAnimationFrame(bounceAnimation);
     }
 }
 
 function bounceAnimation() {
-    bounceElements.forEach((element) => {
-        const parentElement = element.parentElement.parentElement.querySelector(".active");
-        const screenHeight = parentElement.clientHeight;
-        const screenWidth = parentElement.clientWidth;
-        let x = parseInt(element.style.left, 10);
-        let y = parseInt(element.style.top, 10);
+    bounceItems.forEach((item) => {
+        const container = getBounceContainer(item.element);
+        if (!container || container.clientWidth === 0 || container.clientHeight === 0) {
+            return;
+        }
 
-        if ((y + element.clientHeight >= screenHeight && element.dirY !== -1) || y < 0) {
-            element.dirY *= -1;
+        const maxX = Math.max(0, container.clientWidth - item.element.clientWidth);
+        const maxY = Math.max(0, container.clientHeight - item.element.clientHeight);
+
+        if ((item.y >= maxY && item.dirY > 0) || (item.y <= 0 && item.dirY < 0)) {
+            item.dirY *= -1;
         }
-        if ((x + element.clientWidth >= screenWidth && element.dirX !== -1) || x < 0) {
-            element.dirX *= -1;
+        if ((item.x >= maxX && item.dirX > 0) || (item.x <= 0 && item.dirX < 0)) {
+            item.dirX *= -1;
         }
-        x += element.dirX * bounceSpeed;
-        y += element.dirY * bounceSpeed;
-        element.style.left = x + "px";
-        element.style.top = y + "px";
+
+        item.x = Math.min(Math.max(0, item.x + item.dirX * BOUNCE_SPEED), maxX);
+        item.y = Math.min(Math.max(0, item.y + item.dirY * BOUNCE_SPEED), maxY);
+        item.element.style.left = `${item.x}px`;
+        item.element.style.top = `${item.y}px`;
     });
-    window.requestAnimationFrame(bounceAnimation);
+
+    requestAnimationFrame(bounceAnimation);
 }
