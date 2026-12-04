@@ -1,7 +1,15 @@
-const languageCode = new URLSearchParams(window.location.search).get("lang") || "es";
-const language = languageCode === "es" ? esES : enEN;
+const LANGUAGES = { es: esES, en: enEN };
 
-document.querySelectorAll("*:not(html)[lang]").forEach(element => {
-    const lang = element.getAttribute("lang");
-    element.innerHTML = language[lang];
-})
+function applyLanguage() {
+    const requested = new URLSearchParams(window.location.search).get("lang") || "es";
+    const languageCode = Object.hasOwn(LANGUAGES, requested) ? requested : "es";
+    const strings = LANGUAGES[languageCode];
+
+    document.documentElement.lang = languageCode;
+    document.querySelectorAll("[data-i18n]").forEach((element) => {
+        const key = element.dataset.i18n;
+        if (Object.hasOwn(strings, key)) {
+            element.innerHTML = strings[key];
+        }
+    });
+}
